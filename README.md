@@ -16,8 +16,8 @@ built test-first as part of the Incubyte TDD kata.
 ## Run the backend locally
 
 ```bash
-# 1. Start PostgreSQL (or use your own instance and edit DATABASE_URL)
-docker compose up -d
+# 1. Have a PostgreSQL database ready (install it locally) and create an empty DB, e.g.:
+#    createdb ticketing
 
 # 2. Install dependencies
 cd backend
@@ -26,7 +26,7 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
 # 3. Configure
-cp .env.example .env               # then set JWT_SECRET etc.
+cp .env.example .env               # then set DATABASE_URL, JWT_SECRET etc.
 
 # 4. Create tables and seed data
 alembic upgrade head
