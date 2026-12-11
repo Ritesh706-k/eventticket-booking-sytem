@@ -3,8 +3,8 @@
 A full-stack event ticket booking app (FastAPI + PostgreSQL backend, React + Tailwind frontend),
 built test-first as part of the Incubyte TDD kata.
 
-> **Status:** Part 1 (foundation, auth, events API) is complete. Bookings (Part 2) and the
-> React frontend (Part 3) are next. Screenshots, the final test report and the
+> **Status:** Parts 1 and 2 (auth, events, bookings, cancellation, seats) are complete — the
+> backend is feature-complete. The React frontend (Part 3) is next. Screenshots, the final test report and the
 > "My AI Usage" section will be completed before submission.
 
 ## Tech stack
@@ -40,7 +40,7 @@ uvicorn app.main:app --reload      # docs at http://localhost:8000/docs
 (defaults `admin@example.com` / `Admin@12345`). Public registration always creates a regular
 user, so the seed script is the only way an admin account comes into existence.
 
-## API (Part 1)
+## API
 
 | Method | Path | Access | Notes |
 |---|---|---|---|
@@ -52,15 +52,38 @@ user, so the seed script is the only way an admin account comes into existence.
 | GET | `/api/events/search` | login | `name`, `venue`, `category`, `date_from`, `date_to`, `min_price`, `max_price` (combinable) |
 | PUT | `/api/events/{id}` | admin | partial update |
 | DELETE | `/api/events/{id}` | admin | blocked (409) if the event has bookings |
+| POST | `/api/events/{id}/book` | login | body `{"tickets": 2}`; returns the booking |
+| POST | `/api/events/{id}/add-seats` | admin | body `{"seats": 50}` |
+| GET | `/api/bookings/me` | login | own bookings, newest first, each with its event and `can_cancel` |
+| POST | `/api/bookings/{id}/cancel` | owner | only before the event starts; seats go back |
 
-Errors are JSON: `{"detail": "..."}` with 401 (not logged in), 403 (not allowed),
-404, 409 (conflict, e.g. duplicate code) or 422 (validation).
+Errors are always JSON `{"detail": "<message>"}` (a single readable string, also for
+validation problems) with 401 (not logged in), 403 (not allowed), 404, 409 (state conflict) or
+422 (invalid input).
+
+### Booking rules and how each is reported
+| Rule | Result |
+|---|---|
+| Tickets must be a whole number >= 1 (`0`, `-1`, `2.5`, `"2"`, `true` rejected) | 422, seats unchanged |
+| Tickets must not exceed seats available / event sold out | 422 with the seats left, seats unchanged |
+| Event already started (at or after its start time) | 409 on book and on cancel |
+| Booking stores user, event, tickets, **total = price at booking time x tickets**, booked-at time, status | `confirmed` / `cancelled` |
+| Only the booking's owner can cancel (even admins cannot cancel others') | 403 |
+| Cancelling twice | 409, seats returned exactly once |
+
+### Preventing overselling
+Seats are taken with one conditional `UPDATE ... WHERE seats_available >= n AND starts_at > now`
+inside the same transaction that inserts the booking, so two simultaneous requests can never
+both take the last seat. Cancelling flips `confirmed -> cancelled` with a conditional update, so
+simultaneous cancels return seats only once. `tests/test_concurrency.py` proves both on
+PostgreSQL (it forces all threads to read before any writes, and fails if the conditions are
+removed).
 
 ### Design decisions
 - Event codes are trimmed and upper-cased, so `abc-1` and `ABC-1` collide.
 - Categories are stored lower-case; search by name/venue is a case-insensitive substring match
   (LIKE wildcards in the input are escaped).
-- Seats are changed only through the add-seats endpoint (Part 2), never via `PUT`, so
+- Seats are changed only through booking, cancelling and the add-seats endpoint, never via `PUT`, so
   seat counts cannot drift out of sync with bookings.
 - Datetimes must carry a timezone and are stored in UTC. "Now" comes from `app/clock.py`
   so time-based rules are testable.
@@ -75,7 +98,8 @@ TEST_DATABASE_URL=postgresql+psycopg2://user:pass@localhost:5432/ticketing_test 
 pytest --cov=app --cov-report=term-missing
 ```
 
-Current result: **50 passed, 95% coverage** (run on both SQLite and PostgreSQL 17). The tests drop and recreate tables, so
+Current result: **97 passed, 96% coverage on PostgreSQL 17** (95 passed + 2 concurrency tests
+skipped on the default SQLite run, since SQLite cannot take parallel writers). The tests drop and recreate tables, so
 `TEST_DATABASE_URL` must point at a disposable database, never your development one.
 
 ## My AI Usage
