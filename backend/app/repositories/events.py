@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from decimal import Decimal
 
-from sqlalchemy import func, select
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from app.models import Booking, Event
@@ -73,3 +73,27 @@ class EventRepository:
         if filters.max_price is not None:
             query = query.where(Event.price <= filters.max_price)
         return list(self.db.scalars(query.order_by(Event.starts_at, Event.id)))
+
+    # -- seat counters: single atomic UPDATEs so concurrent requests cannot oversell ----------
+    def reserve_seats(self, event_id: int, count: int, now: datetime) -> bool:
+        """Take `count` seats if enough remain and the event has not started.
+
+        Does not commit; the caller commits together with the booking row.
+        """
+        result = self.db.execute(
+            update(Event)
+            .where(Event.id == event_id, Event.seats_available >= count, Event.starts_at > now)
+            .values(seats_available=Event.seats_available - count)
+        )
+        return result.rowcount == 1
+
+    def release_seats(self, event_id: int, count: int) -> None:
+        """Give seats back (cancellation). Does not commit."""
+        self.db.execute(
+            update(Event).where(Event.id == event_id)
+            .values(seats_available=Event.seats_available + count)
+        )
+
+    def add_seats(self, event_id: int, count: int) -> None:
+        """Increase capacity (admin). Does not commit."""
+        self.release_seats(event_id, count)

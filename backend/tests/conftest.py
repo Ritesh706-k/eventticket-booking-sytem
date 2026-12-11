@@ -66,10 +66,10 @@ def other_user_headers(db_session):
 
 
 # ---- event / time helpers -------------------------------------------------------------
-from datetime import datetime, timedelta, timezone  # noqa: E402
+from datetime import UTC, datetime, timedelta
 
-from app import clock  # noqa: E402
-from app.models import Event  # noqa: E402
+from app import clock
+from app.models import Event
 
 
 @pytest.fixture()
@@ -79,7 +79,7 @@ def make_event(db_session):
     def _make(**overrides) -> Event:
         fields = {
             "code": "EVT-1", "name": "Rock Night", "venue": "City Arena", "category": "concert",
-            "starts_at": datetime.now(timezone.utc) + timedelta(days=10),
+            "starts_at": datetime.now(UTC) + timedelta(days=10),
             "price": 500, "seats_available": 10,
         }
         event = Event(**{**fields, **overrides})

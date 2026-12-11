@@ -5,10 +5,13 @@ from fastapi import APIRouter, Depends, Query, Response
 from pydantic import AwareDatetime
 from sqlalchemy.orm import Session
 
+from app import clock
 from app.database import get_db
 from app.deps import get_current_user, require_admin
+from app.models import User
 from app.repositories.events import EventFilters
-from app.schemas import EventCreate, EventOut, EventUpdate
+from app.schemas import AddSeatsRequest, BookingOut, BookRequest, EventCreate, EventOut, EventUpdate
+from app.services.bookings import BookingService
 from app.services.events import EventService
 
 router = APIRouter(prefix="/api/events", tags=["events"])
@@ -51,3 +54,15 @@ def delete_event(event_id: int, db: Session = Depends(get_db)):
     EventService(db).delete(event_id)
     return Response(status_code=204)
 
+
+
+@router.post("/{event_id}/book", response_model=BookingOut, status_code=201)
+def book_event(event_id: int, body: BookRequest, user: User = Depends(get_current_user),
+               db: Session = Depends(get_db)):
+    booking = BookingService(db).book(user, event_id, body.tickets)
+    return BookingOut.from_booking(booking, clock.now())
+
+
+@router.post("/{event_id}/add-seats", response_model=EventOut, dependencies=[Depends(require_admin)])
+def add_seats(event_id: int, body: AddSeatsRequest, db: Session = Depends(get_db)):
+    return EventService(db).add_seats(event_id, body.seats)

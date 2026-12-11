@@ -142,3 +142,39 @@ class EventOut(BaseModel):
     starts_at: datetime
     price: Money
     seats_available: int
+
+
+# ------------------------------- bookings -----------------------------------------------
+from pydantic import StrictInt
+
+from app.models import BookingStatus
+
+
+class BookRequest(BaseModel):
+    # StrictInt: reject 2.5, "2", true. Range errors are reported by the service so the
+    # message can mention the seats left.
+    tickets: StrictInt = Field(ge=1)
+
+
+class AddSeatsRequest(BaseModel):
+    seats: StrictInt = Field(ge=1)
+
+
+class BookingOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    user_id: int
+    event_id: int
+    tickets: int
+    total_price: Money
+    booked_at: datetime
+    status: BookingStatus
+    event: EventOut
+    can_cancel: bool = False
+
+    @classmethod
+    def from_booking(cls, booking, now: datetime) -> "BookingOut":
+        out = cls.model_validate(booking)
+        out.can_cancel = booking.status == BookingStatus.CONFIRMED and booking.event.starts_at > now
+        return out

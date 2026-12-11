@@ -1,5 +1,5 @@
 """Booking tickets and adding seats."""
-from datetime import timedelta
+from datetime import UTC, timedelta
 
 import pytest
 
@@ -76,9 +76,9 @@ def test_booking_unknown_event_is_404(client, user_headers):
 
 
 def test_past_event_cannot_be_booked(client, user_headers, make_event, db_session):
-    from datetime import datetime, timezone
+    from datetime import datetime
 
-    event = make_event(starts_at=datetime.now(timezone.utc) - timedelta(hours=1))
+    event = make_event(starts_at=datetime.now(UTC) - timedelta(hours=1))
     res = book(client, user_headers, event.id, 1)
     assert res.status_code == 409
     assert "started" in res.json()["detail"].lower()

@@ -44,6 +44,13 @@ class EventService:
             self.db.rollback()
             raise ConflictError(DUPLICATE_CODE) from exc
 
+    def add_seats(self, event_id: int, seats: int) -> Event:
+        event = self._get_or_404(event_id)
+        self.events.add_seats(event.id, seats)
+        self.db.commit()
+        self.db.refresh(event)
+        return event
+
     def delete(self, event_id: int) -> None:
         event = self._get_or_404(event_id)
         if self.events.has_bookings(event.id):
