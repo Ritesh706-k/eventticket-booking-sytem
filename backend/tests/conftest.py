@@ -58,3 +58,43 @@ def admin_headers(db_session):
 @pytest.fixture()
 def user_headers(db_session):
     return _headers_for(db_session, "user@example.com", Role.USER)
+
+
+@pytest.fixture()
+def other_user_headers(db_session):
+    return _headers_for(db_session, "other@example.com", Role.USER)
+
+
+# ---- event / time helpers -------------------------------------------------------------
+from datetime import datetime, timedelta, timezone  # noqa: E402
+
+from app import clock  # noqa: E402
+from app.models import Event  # noqa: E402
+
+
+@pytest.fixture()
+def make_event(db_session):
+    """Insert an event directly (bypassing API validation, e.g. to create past events)."""
+
+    def _make(**overrides) -> Event:
+        fields = {
+            "code": "EVT-1", "name": "Rock Night", "venue": "City Arena", "category": "concert",
+            "starts_at": datetime.now(timezone.utc) + timedelta(days=10),
+            "price": 500, "seats_available": 10,
+        }
+        event = Event(**{**fields, **overrides})
+        db_session.add(event)
+        db_session.commit()
+        return event
+
+    return _make
+
+
+@pytest.fixture()
+def freeze_time(monkeypatch):
+    """Pretend 'now' is the given moment: freeze_time(some_datetime)."""
+
+    def _freeze(moment: datetime) -> None:
+        monkeypatch.setattr(clock, "now", lambda: moment)
+
+    return _freeze
