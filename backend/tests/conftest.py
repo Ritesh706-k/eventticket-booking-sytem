@@ -36,3 +36,25 @@ def client(db_session):
     app = create_app()
     app.dependency_overrides[get_db] = lambda: db_session
     return TestClient(app)
+
+
+# ---- auth helpers -------------------------------------------------------------------
+from app.models import Role  # noqa: E402
+from app.repositories.users import UserRepository  # noqa: E402
+from app.security import create_access_token, hash_password  # noqa: E402
+
+
+def _headers_for(db_session, email: str, role: Role) -> dict:
+    user = UserRepository(db_session).add("Test " + role.value, email, hash_password("Secret123!"), role)
+    token = create_access_token(user.id, role.value)
+    return {"Authorization": f"Bearer {token}"}
+
+
+@pytest.fixture()
+def admin_headers(db_session):
+    return _headers_for(db_session, "admin@example.com", Role.ADMIN)
+
+
+@pytest.fixture()
+def user_headers(db_session):
+    return _headers_for(db_session, "user@example.com", Role.USER)
