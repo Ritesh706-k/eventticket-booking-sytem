@@ -1,10 +1,10 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from app.models import Booking, BookingStatus, Event, User
 
 
 def future(days=10):
-    return (datetime.now(timezone.utc) + timedelta(days=days)).isoformat()
+    return (datetime.now(UTC) + timedelta(days=days)).isoformat()
 
 
 def payload(**overrides):
@@ -82,7 +82,7 @@ def test_list_returns_only_upcoming_sorted_by_date(client, admin_headers, user_h
     # A past event can only exist via direct insertion (the API refuses to create one).
     db_session.add(Event(
         code="OLD", name="Old", venue="V", category="concert",
-        starts_at=datetime.now(timezone.utc) - timedelta(days=1), price=10, seats_available=5,
+        starts_at=datetime.now(UTC) - timedelta(days=1), price=10, seats_available=5,
     ))
     db_session.commit()
     res = client.get("/api/events", headers=user_headers)
@@ -127,8 +127,8 @@ def test_search_by_price_range(client, admin_headers, user_headers):
 
 def test_search_by_date_range(client, admin_headers, user_headers):
     seed_for_search(client, admin_headers)
-    start = (datetime.now(timezone.utc) + timedelta(days=10)).isoformat()
-    end = (datetime.now(timezone.utc) + timedelta(days=20)).isoformat()
+    start = (datetime.now(UTC) + timedelta(days=10)).isoformat()
+    end = (datetime.now(UTC) + timedelta(days=20)).isoformat()
     res = client.get("/api/events/search", params={"date_from": start, "date_to": end},
                      headers=user_headers)
     assert codes(res) == ["2"]
@@ -216,7 +216,7 @@ def test_delete_event_with_bookings_is_conflict(client, admin_headers, db_sessio
     event_id = create(client, admin_headers).json()["id"]
     user = db_session.query(User).first()
     db_session.add(Booking(user_id=user.id, event_id=event_id, tickets=1, total_price=499.5,
-                           booked_at=datetime.now(timezone.utc), status=BookingStatus.CONFIRMED))
+                           booked_at=datetime.now(UTC), status=BookingStatus.CONFIRMED))
     db_session.commit()
     res = client.delete(f"/api/events/{event_id}", headers=admin_headers)
     assert res.status_code == 409

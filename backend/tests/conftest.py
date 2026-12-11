@@ -39,9 +39,9 @@ def client(db_session):
 
 
 # ---- auth helpers -------------------------------------------------------------------
-from app.models import Role  # noqa: E402
-from app.repositories.users import UserRepository  # noqa: E402
-from app.security import create_access_token, hash_password  # noqa: E402
+from app.models import Role
+from app.repositories.users import UserRepository
+from app.security import create_access_token, hash_password
 
 
 def _headers_for(db_session, email: str, role: Role) -> dict:
