@@ -75,7 +75,7 @@ TEST_DATABASE_URL=postgresql+psycopg2://user:pass@localhost:5432/ticketing_test 
 pytest --cov=app --cov-report=term-missing
 ```
 
-Current result: **50 passed, 95% coverage**. The tests drop and recreate tables, so
+Current result: **50 passed, 95% coverage** (run on both SQLite and PostgreSQL 17). The tests drop and recreate tables, so
 `TEST_DATABASE_URL` must point at a disposable database, never your development one.
 
 ## My AI Usage
