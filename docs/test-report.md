@@ -128,7 +128,7 @@ app/services/auth.py              24      3    88%
 app/services/bookings.py          64      2    97%
 app/services/events.py            62      6    90%
 TOTAL                            645     28    96%
-================== 98 passed, 1 warning in 64.50s (0:01:04) ===================
+======================= 98 passed, 1 warning in 30.58s ========================
 ```
 
 ## Frontend: Vitest + React Testing Library
@@ -136,9 +136,15 @@ TOTAL                            645     28    96%
 ```
  RUN  v5.1.2 frontend
       Coverage enabled with v8
- ✓ src/lib/rules.test.ts > eventState > is bookable with seats and a future start 3ms
+ ✓ src/api/client.test.ts > request > sends JSON and the bearer token 7ms
+ ✓ src/api/client.test.ts > request > throws ApiError carrying the server message 2ms
+ ✓ src/api/client.test.ts > request > returns undefined for 204 1ms
+ ✓ src/api/client.test.ts > request > explains network failures 1ms
+ ✓ src/api/client.test.ts > request > clears the token and notifies when a logged-in request gets 401 1ms
+ ✓ src/api/client.test.ts > request > does not treat a failed login as an expired session 1ms
+ ✓ src/lib/rules.test.ts > eventState > is bookable with seats and a future start 2ms
  ✓ src/lib/rules.test.ts > eventState > is sold out with zero seats 0ms
- ✓ src/lib/rules.test.ts > eventState > is started at or after the start time, even if seats remain 1ms
+ ✓ src/lib/rules.test.ts > eventState > is started at or after the start time, even if seats remain 0ms
  ✓ src/lib/rules.test.ts > ticketError > rejects 0 0ms
  ✓ src/lib/rules.test.ts > ticketError > rejects -1 0ms
  ✓ src/lib/rules.test.ts > ticketError > rejects 2.5 0ms
@@ -148,74 +154,68 @@ TOTAL                            645     28    96%
  ✓ src/lib/rules.test.ts > buildSearchParams > is empty when no filter is set 0ms
  ✓ src/lib/rules.test.ts > buildSearchParams > includes trimmed text and price filters only when filled 0ms
  ✓ src/lib/rules.test.ts > buildSearchParams > turns dates into an inclusive, timezone-aware day range 0ms
- ✓ src/lib/rules.test.ts > formatMoney > formats rupees with grouping 20ms
- ✓ src/api/client.test.ts > request > sends JSON and the bearer token 10ms
- ✓ src/api/client.test.ts > request > throws ApiError carrying the server message 3ms
- ✓ src/api/client.test.ts > request > returns undefined for 204 1ms
- ✓ src/api/client.test.ts > request > explains network failures 2ms
- ✓ src/api/client.test.ts > request > clears the token and notifies when a logged-in request gets 401 2ms
- ✓ src/api/client.test.ts > request > does not treat a failed login as an expired session 1ms
- ✓ src/auth/auth.test.tsx > route guards > sends visitors who are not logged in to the login page 187ms
- ✓ src/auth/auth.test.tsx > route guards > keeps regular users out of the admin page 72ms
- ✓ src/pages/bookings.test.tsx > my bookings > lists tickets, total and status 260ms
- ✓ src/auth/auth.test.tsx > route guards > lets admins open the admin page 32ms
- ✓ src/auth/auth.test.tsx > route guards > returns to login when the session has expired 26ms
- ✓ src/pages/dashboard.test.tsx > event list > shows each event with venue, price and seats 301ms
- ✓ src/pages/bookings.test.tsx > my bookings > offers Cancel only on bookings that can still be cancelled 68ms
- ✓ src/pages/dashboard.test.tsx > event list > disables booking for sold-out and already-started events 70ms
- ✓ src/pages/dashboard.test.tsx > event list > has a friendly empty state 22ms
- ✓ src/pages/dashboard.test.tsx > event list > shows an error when events cannot be loaded 26ms
- ✓ src/pages/bookings.test.tsx > my bookings > cancels after confirmation and refreshes 138ms
- ✓ src/pages/bookings.test.tsx > my bookings > shows the server reason when cancelling fails 111ms
- ✓ src/pages/bookings.test.tsx > my bookings > has a friendly empty state 28ms
- ✓ src/auth/auth.test.tsx > login > logs in and shows the events 441ms
- ✓ src/pages/dashboard.test.tsx > search and filter > queries the search endpoint with the chosen filters 316ms
- ✓ src/pages/admin.test.tsx > admin > adds an event 923ms
- ✓ src/pages/dashboard.test.tsx > search and filter > returns to the full list when filters are cleared 312ms
- ✓ src/auth/auth.test.tsx > login > shows the server message when credentials are wrong 337ms
- ✓ src/pages/dashboard.test.tsx > booking > shows a live total as the quantity changes 138ms
- ✓ src/pages/admin.test.tsx > admin > shows a duplicate-code error inside the form 259ms
- ✓ src/pages/dashboard.test.tsx > booking > will not go below 1 or above the seats left 280ms
- ✓ src/pages/admin.test.tsx > admin > sends only the changed fields when editing 287ms
- ✓ src/auth/auth.test.tsx > register > creates the account and logs straight in 477ms
- ✓ src/pages/admin.test.tsx > admin > deletes only after confirmation 132ms
- ✓ src/pages/dashboard.test.tsx > booking > books the tickets, closes the dialog and refreshes the list 212ms
- ✓ src/pages/admin.test.tsx > admin > adds seats 175ms
- ✓ src/pages/dashboard.test.tsx > booking > keeps the dialog open and explains a server rejection 154ms
- ✓ src/auth/auth.test.tsx > register > shows why registration failed 540ms
+ ✓ src/lib/rules.test.ts > formatMoney > formats rupees with grouping 53ms
+ ✓ src/auth/auth.test.tsx > route guards > sends visitors who are not logged in to the login page 134ms
+ ✓ src/auth/auth.test.tsx > route guards > keeps regular users out of the admin page 61ms
+ ✓ src/auth/auth.test.tsx > route guards > lets admins open the admin page 17ms
+ ✓ src/pages/bookings.test.tsx > my bookings > lists tickets, total and status 160ms
+ ✓ src/pages/dashboard.test.tsx > event list > shows each event with venue, price and seats 195ms
+ ✓ src/auth/auth.test.tsx > route guards > returns to login when the session has expired 15ms
+ ✓ src/pages/bookings.test.tsx > my bookings > offers Cancel only on bookings that can still be cancelled 84ms
+ ✓ src/pages/dashboard.test.tsx > event list > disables booking for sold-out and already-started events 64ms
+ ✓ src/pages/dashboard.test.tsx > event list > has a friendly empty state 30ms
+ ✓ src/pages/dashboard.test.tsx > event list > shows an error when events cannot be loaded 16ms
+ ✓ src/pages/bookings.test.tsx > my bookings > cancels after confirmation and refreshes 129ms
+ ✓ src/pages/bookings.test.tsx > my bookings > shows the server reason when cancelling fails 127ms
+ ✓ src/pages/bookings.test.tsx > my bookings > has a friendly empty state 14ms
+ ✓ src/pages/dashboard.test.tsx > search and filter > queries the search endpoint with the chosen filters 255ms
+ ✓ src/auth/auth.test.tsx > login > logs in and shows the events 536ms
+ ✓ src/pages/dashboard.test.tsx > search and filter > returns to the full list when filters are cleared 254ms
+ ✓ src/pages/admin.test.tsx > admin > adds an event 935ms
+ ✓ src/pages/dashboard.test.tsx > booking > shows a live total as the quantity changes 112ms
+ ✓ src/auth/auth.test.tsx > login > shows the server message when credentials are wrong 462ms
+ ✓ src/pages/admin.test.tsx > admin > shows a duplicate-code error inside the form 293ms
+ ✓ src/pages/dashboard.test.tsx > booking > will not go below 1 or above the seats left 334ms
+ ✓ src/pages/dashboard.test.tsx > booking > books the tickets, closes the dialog and refreshes the list 158ms
+ ✓ src/pages/dashboard.test.tsx > booking > keeps the dialog open and explains a server rejection 127ms
+ ✓ src/pages/admin.test.tsx > admin > sends only the changed fields when editing 295ms
+ ✓ src/pages/admin.test.tsx > admin > deletes only after confirmation 118ms
+ ✓ src/pages/admin.test.tsx > admin > adds seats 200ms
+ ✓ src/auth/auth.test.tsx > register > creates the account and logs straight in 624ms
+ ✓ src/auth/auth.test.tsx > register > shows why registration failed 615ms
  Test Files  6 passed (6)
       Tests  47 passed (47)
-   Start at  19:19:52
-   Duration  4.74s (environment 45%, tests 36%, setup 11%, import 4%, worker 2%, transform 2%)
+   Start at  20:26:03
+   Duration  19.70s (environment 68%, setup 17%, tests 6%, import 5%, transform 3%)
  % Coverage report from v8
 -------------------|---------|----------|---------|---------|-------------------
 File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 -------------------|---------|----------|---------|---------|-------------------
-All files          |   95.78 |    89.24 |      95 |   98.93 |                   
+All files          |   95.82 |    89.17 |   95.07 |   98.94 |                   
  src/api           |   97.82 |    94.44 |      95 |     100 |                   
   client.ts        |   96.77 |    94.44 |    87.5 |     100 | 57                
  src/auth          |    92.1 |    92.85 |   92.85 |   93.54 |                   
   AuthContext.tsx  |      88 |       75 |    90.9 |      90 | 44-45             
- src/components    |   95.09 |       88 |   90.38 |   98.85 |                   
+ src/components    |   95.23 |    87.93 |   90.74 |   98.88 |                   
   ...eatsModal.tsx |     100 |       50 |     100 |     100 | 32                
-  BookingModal.tsx |   94.11 |    91.66 |   85.71 |   93.75 | 47                
+  BookingModal.tsx |   94.11 |    91.66 |   85.71 |   93.75 | 48                
   ...FormModal.tsx |      95 |    91.66 |     100 |     100 | 35                
-  Modal.tsx        |     100 |       50 |     100 |     100 | 17-25             
-  Toast.tsx        |      80 |    66.66 |   55.55 |     100 | 32                
+  Modal.tsx        |     100 |       50 |     100 |     100 | 18-26             
+  Toast.tsx        |      80 |       60 |   55.55 |     100 | 34-35             
  src/lib           |   93.82 |    86.79 |     100 |     100 |                   
   categories.ts    |     100 |       50 |     100 |     100 | 11                
   eventForm.ts     |      80 |    83.33 |     100 |     100 | 51-54             
   useAsync.ts      |      95 |    83.33 |     100 |     100 | 16                
   useSubmit.ts     |     100 |       50 |     100 |     100 | 14                
  src/pages         |     100 |    90.19 |     100 |     100 |                   
-  Admin.tsx        |     100 |    88.88 |     100 |     100 | 42,44             
+  Admin.tsx        |     100 |    88.88 |     100 |     100 | 44,46             
   Dashboard.tsx    |     100 |    94.44 |     100 |     100 | 26                
   MyBookings.tsx   |     100 |    86.66 |     100 |     100 | 28,49             
 -------------------|---------|----------|---------|---------|-------------------
 =============================== Coverage summary ===============================
-Statements   : 95.78% ( 318/332 )
-Branches     : 89.24% ( 166/186 )
-Functions    : 95% ( 133/140 )
-Lines        : 98.93% ( 280/283 )
+Statements   : 95.82% ( 321/335 )
+Branches     : 89.17% ( 173/194 )
+Functions    : 95.07% ( 135/142 )
+Lines        : 98.94% ( 282/285 )
 ================================================================================
 ```
