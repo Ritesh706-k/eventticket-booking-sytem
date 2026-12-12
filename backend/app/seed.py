@@ -3,7 +3,7 @@
 Run with:  python -m app.seed
 Safe to run repeatedly: existing records are left untouched.
 """
-from datetime import timedelta
+from datetime import timedelta, timezone
 
 from sqlalchemy.orm import Session
 
@@ -14,7 +14,10 @@ from app.repositories.events import EventRepository
 from app.repositories.users import UserRepository
 from app.security import hash_password
 
-# (code, name, venue, category, days from now, hour, price, seats)
+# The venues are in India, so the hours below are Indian Standard Time.
+IST = timezone(timedelta(hours=5, minutes=30))
+
+# (code, name, venue, category, days from now, hour (IST), price, seats)
 DEMO_EVENTS = [
     ("CON-ROCK-01", "Rock Revival Night", "City Arena, Chennai", "concert", 12, 19, 1500, 300),
     ("CON-JAZZ-02", "Jazz Under the Stars", "Open Air Theatre, Pune", "concert", 25, 20, 900, 150),
@@ -35,7 +38,7 @@ def seed(db: Session) -> None:
                   hash_password(settings.admin_password), Role.ADMIN)
 
     events = EventRepository(db)
-    base = clock.now().replace(minute=0, second=0, microsecond=0)
+    base = clock.now().astimezone(IST).replace(minute=0, second=0, microsecond=0)
     for code, name, venue, category, days, hour, price, seats in DEMO_EVENTS:
         if events.get_by_code(code) is None:
             events.add(code=code, name=name, venue=venue, category=category,
