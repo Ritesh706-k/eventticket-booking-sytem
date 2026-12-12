@@ -1,38 +1,46 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-50: #f3f1ff;
-  --color-brand-100: #e9e5ff;
-  --color-brand-500: #6d5df6;
-  --color-brand-600: #5b45e0;
-  --color-brand-700: #4a35bd;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-50: #eef1fb;
+  --color-brand-100: #dde2f6;
+  --color-brand-500: #4f5bc4;
+  --color-brand-600: #3b46a8;
+  --color-brand-700: #2f3887;
+  --color-ink: #111631;
 }
 
 body {
-  @apply min-h-screen bg-slate-50 text-slate-900 antialiased;
+  @apply min-h-screen bg-[#f7f7f9] text-slate-900 antialiased;
 }
 
 @utility btn {
-  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition
+  @apply inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-md px-4 text-sm font-medium transition-colors
     focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500
-    disabled:cursor-not-allowed disabled:opacity-50;
+    disabled:cursor-not-allowed;
 }
 @utility btn-primary {
-  @apply btn bg-brand-600 text-white hover:enabled:bg-brand-700;
+  @apply btn bg-brand-600 text-white hover:enabled:bg-brand-700 disabled:bg-slate-100 disabled:text-slate-400;
 }
 @utility btn-secondary {
-  @apply btn border border-slate-300 bg-white text-slate-700 hover:enabled:bg-slate-100;
+  @apply btn border border-slate-300 bg-white text-slate-700 hover:enabled:bg-slate-50 disabled:opacity-40;
 }
 @utility btn-danger {
-  @apply btn border border-rose-200 bg-white text-rose-700 hover:enabled:bg-rose-50;
+  @apply btn border border-slate-300 bg-white text-rose-700 hover:enabled:border-rose-300 hover:enabled:bg-rose-50 disabled:opacity-50;
 }
 @utility input {
-  @apply mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm
-    focus:border-brand-500 focus:ring-2 focus:ring-brand-100 focus:outline-none;
+  @apply mt-1.5 h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm font-normal text-slate-900 placeholder:text-slate-400
+    focus:border-brand-500 focus:ring-3 focus:ring-brand-100 focus:outline-none;
 }
 @utility label {
-  @apply block text-sm font-medium text-slate-700;
+  @apply block text-[13px] font-medium text-slate-600;
 }
 @utility card {
-  @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
+  @apply rounded-lg border border-slate-200 bg-white;
+}
+@utility alert {
+  @apply rounded-md border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700;
+}
+@utility page-title {
+  @apply text-2xl font-semibold tracking-tight text-ink sm:text-[28px];
 }

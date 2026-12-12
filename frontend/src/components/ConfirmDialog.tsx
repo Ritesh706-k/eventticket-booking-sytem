@@ -17,7 +17,7 @@ export function ConfirmDialog(props: Props) {
     <Modal title={props.title} onClose={props.onClose}>
       <p className="text-sm text-slate-600">{props.message}</p>
       {error && (
-        <p role="alert" className="mt-3 rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">
+        <p role="alert" className="alert mt-3">
           {error}
         </p>
       )}

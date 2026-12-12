@@ -4,6 +4,7 @@ import type { EventItem } from '../api/types'
 import { AddSeatsModal } from '../components/AddSeatsModal'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import { EventFormModal } from '../components/EventFormModal'
+import { Icon } from '../components/Icon'
 import { Spinner } from '../components/Spinner'
 import { EmptyState, ErrorBanner } from '../components/States'
 import { useToast } from '../components/Toast'
@@ -31,11 +32,12 @@ export function Admin() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight">Manage events</h1>
-          <p className="text-slate-500">Upcoming events only.</p>
+          <h1 className="page-title">Manage events</h1>
+          <p className="mt-1 text-sm text-slate-500">Upcoming events only.</p>
         </div>
         <button type="button" className="btn-primary" onClick={() => setDialog({ kind: 'create' })}>
-          + Add event
+          <Icon name="plus" />
+          Add event
         </button>
       </div>
 
@@ -46,7 +48,7 @@ export function Admin() {
       {events && events.length > 0 && (
         <div className="card overflow-x-auto">
           <table className="w-full min-w-[44rem] text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-slate-500">
+            <thead className="border-b border-slate-200 bg-slate-50 text-xs tracking-wide text-slate-500 uppercase">
               <tr>
                 {['Code', 'Event', 'When', 'Price', 'Seats', 'Actions'].map((h) => (
                   <th key={h} scope="col" className="px-4 py-3 font-semibold">
@@ -57,10 +59,10 @@ export function Admin() {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {events.map((event) => (
-                <tr key={event.id}>
-                  <td className="px-4 py-3 font-mono text-xs">{event.code}</td>
+                <tr key={event.id} className="hover:bg-slate-50/60">
+                  <td className="px-4 py-3 font-mono text-xs text-slate-500">{event.code}</td>
                   <td className="px-4 py-3">
-                    <p className="font-semibold">{event.name}</p>
+                    <p className="font-medium text-ink">{event.name}</p>
                     <p className="text-slate-500">{event.venue}</p>
                   </td>
                   <td className="px-4 py-3">{formatDateTime(event.starts_at)}</td>
@@ -68,15 +70,15 @@ export function Admin() {
                   <td className="px-4 py-3">{event.seats_available}</td>
                   <td className="px-4 py-3">
                     <div className="flex gap-2">
-                      <button type="button" className="btn-secondary px-3 py-1"
+                      <button type="button" className="btn-secondary h-8 px-3"
                         onClick={() => setDialog({ kind: 'edit', event })}>
                         Edit
                       </button>
-                      <button type="button" className="btn-secondary px-3 py-1"
+                      <button type="button" className="btn-secondary h-8 px-3"
                         onClick={() => setDialog({ kind: 'seats', event })}>
                         Add seats
                       </button>
-                      <button type="button" className="btn-danger px-3 py-1"
+                      <button type="button" className="btn-danger h-8 px-3"
                         onClick={() => setDialog({ kind: 'delete', event })}>
                         Delete
                       </button>

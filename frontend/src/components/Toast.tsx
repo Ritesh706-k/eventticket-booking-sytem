@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useState, type ReactNode } from 'react'
+import { Icon } from './Icon'
 
 type Notify = (message: string, kind?: 'success' | 'error') => void
 interface Toast {
@@ -28,10 +29,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {toasts.map((t) => (
           <p
             key={t.id}
-            className={`rounded-xl px-4 py-3 text-sm font-medium text-white shadow-lg ${
-              t.kind === 'error' ? 'bg-rose-600' : 'bg-emerald-600'
-            }`}
+            className="flex items-center gap-3 rounded-md bg-ink px-4 py-3 text-sm font-medium text-white shadow-xl"
           >
+            <Icon name={t.kind === 'error' ? 'close' : 'check'}
+              className={`size-4 ${t.kind === 'error' ? 'text-rose-400' : 'text-emerald-400'}`} />
             {t.message}
           </p>
         ))}

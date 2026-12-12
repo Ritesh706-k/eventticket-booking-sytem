@@ -30,7 +30,7 @@ export function AddSeatsModal({ event, onClose, onSaved }: Props) {
         <Field label="Seats to add" type="number" min={1} step={1} required value={seats}
           onChange={(e) => setSeats(e.target.value)} />
         {error && (
-          <p role="alert" className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">
+          <p role="alert" className="alert">
             {error}
           </p>
         )}

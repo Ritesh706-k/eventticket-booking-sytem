@@ -1,6 +1,8 @@
+import { Icon } from './Icon'
+
 export function ErrorBanner({ message }: { message: string }) {
   return (
-    <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+    <p role="alert" className="alert">
       {message}
     </p>
   )
@@ -9,8 +11,10 @@ export function ErrorBanner({ message }: { message: string }) {
 export function EmptyState({ title, hint }: { title: string; hint: string }) {
   return (
     <div className="card border-dashed p-12 text-center">
-      <p className="text-4xl" aria-hidden="true">🔎</p>
-      <p className="mt-2 font-semibold">{title}</p>
+      <span className="mx-auto flex size-11 items-center justify-center rounded-full bg-slate-100 text-slate-500">
+        <Icon name="search" className="size-5" />
+      </span>
+      <p className="mt-4 font-semibold text-ink">{title}</p>
       <p className="text-sm text-slate-500">{hint}</p>
     </div>
   )

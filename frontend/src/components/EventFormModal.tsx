@@ -58,7 +58,7 @@ export function EventFormModal({ event, onClose, onSaved }: Props) {
         <Field label="Ticket price (₹)" type="number" min={0} step="0.01" {...bind('price')} />
         {!event && <Field label="Seats available" type="number" min={0} step={1} {...bind('seats')} />}
         {error && (
-          <p role="alert" className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">
+          <p role="alert" className="alert">
             {error}
           </p>
         )}

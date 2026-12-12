@@ -24,7 +24,7 @@ export function MyBookings() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-extrabold tracking-tight">My bookings</h1>
+      <h1 className="page-title">My bookings</h1>
       {error && <ErrorBanner message={error} />}
       {loading && !bookings && <Spinner label="Loading bookings" />}
       {bookings?.length === 0 && (
@@ -39,10 +39,10 @@ export function MyBookings() {
       )}
       <ul className="space-y-3">
         {bookings?.map((b) => (
-          <li key={b.id} className="card flex flex-wrap items-center justify-between gap-4 p-5">
+          <li key={b.id} className="card flex flex-wrap items-center justify-between gap-4 px-5 py-4">
             <div>
-              <h2 className="text-lg font-bold">{b.event.name}</h2>
-              <p className="text-sm text-slate-600">
+              <h2 className="font-semibold text-ink">{b.event.name}</h2>
+              <p className="mt-1 text-sm text-slate-600">
                 {b.event.venue} · {formatDateTime(b.event.starts_at)}
               </p>
               <p className="text-sm text-slate-500">
@@ -50,12 +50,12 @@ export function MyBookings() {
               </p>
             </div>
             <div className="flex items-center gap-4">
-              <span className="text-xl font-extrabold">{formatMoney(b.total_price)}</span>
+              <span className="text-lg font-semibold text-ink tabular-nums">{formatMoney(b.total_price)}</span>
               <span
-                className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ${
+                className={`rounded-full px-2.5 py-1 text-xs font-medium capitalize ring-1 ring-inset ${
                   b.status === 'confirmed'
-                    ? 'bg-emerald-100 text-emerald-800'
-                    : 'bg-slate-200 text-slate-600'
+                    ? 'bg-emerald-50 text-emerald-700 ring-emerald-200'
+                    : 'bg-slate-50 text-slate-500 ring-slate-200'
                 }`}
               >
                 {b.status}

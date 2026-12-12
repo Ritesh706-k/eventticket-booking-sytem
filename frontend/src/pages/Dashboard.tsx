@@ -31,8 +31,8 @@ export function Dashboard() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-extrabold tracking-tight">Upcoming events</h1>
-        <p className="text-slate-500">Find something great and grab your seats.</p>
+        <h1 className="page-title">Upcoming events</h1>
+        <p className="mt-1 text-sm text-slate-500">Browse what is on and reserve your tickets.</p>
       </div>
       <SearchFilters onSearch={setFilters} />
       {error && <ErrorBanner message={error} />}

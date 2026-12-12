@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { CATEGORIES } from '../lib/categories'
 import { emptyFilters, type Filters } from '../lib/search'
 import { Field } from './Field'
+import { Icon } from './Icon'
 
 export function SearchFilters({ onSearch }: { onSearch: (filters: Filters) => void }) {
   const [filters, setFilters] = useState(emptyFilters)
@@ -22,7 +23,7 @@ export function SearchFilters({ onSearch }: { onSearch: (filters: Filters) => vo
   }
 
   return (
-    <form onSubmit={submit} aria-label="Search events" className="card grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
+    <form onSubmit={submit} aria-label="Search events" className="card grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-4">
       <Field label="Event name" placeholder="e.g. Jazz" {...bind('name')} />
       <Field label="Venue" placeholder="e.g. Arena" {...bind('venue')} />
       <label className="label">
@@ -43,7 +44,8 @@ export function SearchFilters({ onSearch }: { onSearch: (filters: Filters) => vo
       <Field label="From date" type="date" {...bind('dateFrom')} />
       <Field label="To date" type="date" {...bind('dateTo')} />
       <div className="flex items-end gap-2 sm:col-span-2">
-        <button type="submit" className="btn-primary flex-1">
+        <button type="submit" className="btn-primary min-w-32 flex-1 lg:ml-auto lg:flex-none">
+          <Icon name="search" />
           Search
         </button>
         <button type="button" onClick={clear} className="btn-secondary">
