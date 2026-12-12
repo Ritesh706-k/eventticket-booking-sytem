@@ -12,19 +12,27 @@ body {
   @apply min-h-screen bg-slate-50 text-slate-900 antialiased;
 }
 
-@layer components {
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition
-      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500
-      disabled:cursor-not-allowed disabled:opacity-50;
-  }
-  .btn-primary { @apply btn bg-brand-600 text-white hover:enabled:bg-brand-700; }
-  .btn-secondary { @apply btn border border-slate-300 bg-white text-slate-700 hover:enabled:bg-slate-100; }
-  .btn-danger { @apply btn border border-rose-200 bg-white text-rose-700 hover:enabled:bg-rose-50; }
-  .input {
-    @apply mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm
-      focus:border-brand-500 focus:ring-2 focus:ring-brand-100 focus:outline-none;
-  }
-  .label { @apply block text-sm font-medium text-slate-700; }
-  .card { @apply rounded-2xl border border-slate-200 bg-white shadow-sm; }
+@utility btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500
+    disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-brand-600 text-white hover:enabled:bg-brand-700;
+}
+@utility btn-secondary {
+  @apply btn border border-slate-300 bg-white text-slate-700 hover:enabled:bg-slate-100;
+}
+@utility btn-danger {
+  @apply btn border border-rose-200 bg-white text-rose-700 hover:enabled:bg-rose-50;
+}
+@utility input {
+  @apply mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm
+    focus:border-brand-500 focus:ring-2 focus:ring-brand-100 focus:outline-none;
+}
+@utility label {
+  @apply block text-sm font-medium text-slate-700;
+}
+@utility card {
+  @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
 }
