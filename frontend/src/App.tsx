@@ -6,6 +6,7 @@ import { ToastProvider } from './components/Toast'
 import { Admin } from './pages/Admin'
 import { Dashboard } from './pages/Dashboard'
 import { Login } from './pages/Login'
+import { MyBookings } from './pages/MyBookings'
 import { Register } from './pages/Register'
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
           <Route element={<RequireAuth />}>
             <Route element={<Layout />}>
               <Route path="/" element={<Dashboard />} />
+              <Route path="/bookings" element={<MyBookings />} />
               <Route element={<RequireAdmin />}>
                 <Route path="/admin" element={<Admin />} />
               </Route>
