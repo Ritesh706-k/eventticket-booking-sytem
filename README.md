@@ -137,6 +137,6 @@ skipped.
 **What I decided:** the stack (FastAPI, PostgreSQL), how admins are created (seed script),
 dropping Docker, the local database setup, and the order of work.
 
-**Reflection:** _to be written by me before submission._
+**Reflection:** AI helped me move fast. It turned the assessment into a clear plan and wrote most of the code and tests much quicker than I could have alone. I chose FastAPI and PostgreSQL, decided to create the admin with a seed script, and dropped Docker to keep the setup simple. I tested the app's features myself and asked for a cleaner UI because the first design looked childish. Since the AI wrote most of the code, next time I would review each step more closely as it is built, and I still want to understand the booking logic better, especially how it stops two people taking the last seat.
 
 AI-assisted commits carry a `Co-Authored-By` trailer. Chat history is in [`prompts/`](prompts/).
