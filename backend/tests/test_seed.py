@@ -1,3 +1,5 @@
+from datetime import timedelta, timezone
+
 from sqlalchemy import func, select
 
 from app.config import get_settings
@@ -32,3 +34,11 @@ def test_seed_is_idempotent(db_session):
     first_count = db_session.scalar(select(func.count()).select_from(Event))
     seed(db_session)
     assert db_session.scalar(select(func.count()).select_from(Event)) == first_count
+
+
+def test_demo_events_start_at_sensible_indian_times(db_session):
+    """The demo venues are in India, so show times must be daytime or evening there."""
+    seed(db_session)
+    ist = timezone(timedelta(hours=5, minutes=30))
+    hours = [e.starts_at.astimezone(ist).hour for e in db_session.scalars(select(Event))]
+    assert hours and all(9 <= hour <= 20 for hour in hours)
